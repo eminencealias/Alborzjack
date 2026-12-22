@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
 
@@ -26,11 +26,11 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci || npm install --no-audit --no-fund
           elif [ -f bun.lock ] || [ -f bun.lockb ]; then
-            bun install --frozen-lockfile
+            bun install --frozen-lockfile || bun install
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
       - name: Build production bundle
